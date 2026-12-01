@@ -14,7 +14,6 @@ interface SettingsViewProps {
   characters: CharacterPreset[];
   projects: TtsProject[];
   onClearHistory: () => Promise<void>;
-  hasApiKey: boolean | null;
 }
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
@@ -23,7 +22,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   characters,
   projects,
   onClearHistory,
-  hasApiKey,
 }) => {
   const uiLang = settings.uiLanguage;
   const [savedToast, setSavedToast] = useState(false);
@@ -73,22 +71,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             {uiLang === 'ru' ? 'Сохранено' : 'Saved'}
           </span>
         )}
-      </div>
-
-      {/* Environment Connection Info (Read-only, no key inputs) */}
-      <div className="rounded-xl border border-white/8 bg-[#111318] p-5 space-y-2">
-        <h3 className="text-sm font-semibold text-white">
-          {uiLang === 'ru' ? 'Подключение Google Gemini API' : 'Google Gemini API Connection'}
-        </h3>
-        <p className="text-xs text-zinc-400 leading-relaxed">
-          {hasApiKey
-            ? uiLang === 'ru'
-              ? 'Серверная переменная GEMINI_API_KEY активна. Все запросы к Gemini TTS выполняются безопасно через Node.js/Express backend.'
-              : 'Server environment variable GEMINI_API_KEY is active. All Gemini TTS requests are routed safely through the Node.js/Express backend.'
-            : uiLang === 'ru'
-            ? 'GEMINI_API_KEY не обнаружен на сервере. Добавьте его в файл .env (локально) или в панель Secrets в AI Studio.'
-            : 'GEMINI_API_KEY is not configured on the server. Add it to .env locally or in the AI Studio Secrets panel.'}
-        </p>
       </div>
 
       <div className="rounded-xl border border-white/8 bg-[#111318] p-5 space-y-5">

@@ -11,7 +11,6 @@ import {
   Square,
   UserPlus,
   Volume2,
-  XCircle,
 } from 'lucide-react';
 import {
   EMOTIONS,
@@ -55,7 +54,6 @@ interface TextToSpeechViewProps {
   characters: CharacterPreset[];
   onSaveCharacter: (char: CharacterPreset) => Promise<void>;
   appSettings: StudioAppSettings;
-  hasApiKey: boolean | null;
   uiLang: 'ru' | 'en';
 }
 
@@ -65,7 +63,6 @@ export const TextToSpeechView: React.FC<TextToSpeechViewProps> = ({
   characters,
   onSaveCharacter,
   appSettings,
-  hasApiKey,
   uiLang,
 }) => {
   const copy = UI_COPY[uiLang];
@@ -465,24 +462,7 @@ export const TextToSpeechView: React.FC<TextToSpeechViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Top API / Cost warnings */}
-      {hasApiKey === false && (
-        <div className="rounded-xl border border-red-500/30 bg-red-950/25 p-4 flex items-start gap-3 text-sm text-red-200">
-          <XCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-          <div>
-            <div className="font-semibold">
-              {uiLang === 'ru'
-                ? 'Не задан GEMINI_API_KEY на сервере'
-                : 'GEMINI_API_KEY is not configured on the server'}
-            </div>
-            <p className="text-xs text-red-200/80 mt-0.5">
-              {uiLang === 'ru'
-                ? 'Укажите GEMINI_API_KEY в файле .env (для локального запуска) или в Settings > Secrets среды AI Studio.'
-                : 'Add GEMINI_API_KEY in .env (for local execution) or in AI Studio Settings > Secrets.'}
-            </p>
-          </div>
-        </div>
-      )}
+      {/* Cost warning for long scripts */}
 
       {appSettings.showCostWarnings && draftChunks.length >= 6 && (
         <div className="rounded-xl border border-amber-500/25 bg-amber-950/15 px-4 py-3 flex items-center gap-3 text-xs text-amber-200/90">

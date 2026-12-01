@@ -16,7 +16,6 @@ import {
   DEFAULT_VOICE_SETTINGS,
 } from './data/catalog';
 import { UI_COPY } from './data/i18n';
-import { checkServerHealth } from './services/ttsClient';
 import type {
   ActiveTab,
   CharacterPreset,
@@ -70,22 +69,19 @@ export default function App() {
     createBlankProject(DEFAULT_APP_SETTINGS.defaultModel)
   );
   const [characters, setCharacters] = useState<CharacterPreset[]>([]);
-  const [hasApiKey, setHasApiKey] = useState<boolean | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     (async () => {
       try {
-        const [loadedSettings, loadedProjects, loadedChars, health] = await Promise.all([
+        const [loadedSettings, loadedProjects, loadedChars] = await Promise.all([
           getAppSettings(),
           getAllProjects(),
           getAllCharacters(),
-          checkServerHealth().catch(() => ({ ok: false, hasApiKey: false })),
         ]);
         setAppSettings(loadedSettings);
         setProjects(loadedProjects);
         setCharacters(loadedChars);
-        setHasApiKey(health.hasApiKey);
 
         if (loadedProjects.length > 0 && loadedProjects[0].status !== 'completed') {
           // Restore latest unfinished draft/in-progress project so work can resume immediately
@@ -210,14 +206,10 @@ export default function App() {
           })}
         </nav>
 
-        <div className="p-4 border-t border-white/8 text-xs text-zinc-500 space-y-1">
+        <div className="p-4 border-t border-white/8 text-xs text-zinc-500">
           <div className="text-zinc-300 font-medium">NOCTIS STORIES</div>
-          <div>
-            {hasApiKey === null
-              ? '...'
-              : hasApiKey
-              ? copy.apiReady
-              : copy.apiMissing}
+          <div className="mt-0.5 text-zinc-500">
+            {uiLang === 'ru' ? 'Локальное хранилище' : 'Local Studio Workspace'}
           </div>
         </div>
       </aside>
@@ -318,7 +310,6 @@ export default function App() {
                   characters={characters}
                   onSaveCharacter={handleSaveCharacter}
                   appSettings={appSettings}
-                  hasApiKey={hasApiKey}
                   uiLang={uiLang}
                 />
               )}
@@ -362,7 +353,6 @@ export default function App() {
                   characters={characters}
                   projects={projects}
                   onClearHistory={handleClearHistory}
-                  hasApiKey={hasApiKey}
                 />
               )}
             </>

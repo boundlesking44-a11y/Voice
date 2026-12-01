@@ -9,8 +9,6 @@ export const UI_COPY = {
       history: 'Audio History',
       settings: 'Settings',
     },
-    apiReady: 'Gemini TTS подключён',
-    apiMissing: 'Требуется GEMINI_API_KEY',
     categories: {
       male: 'Мужской голос',
       female: 'Женский голос',
@@ -38,8 +36,6 @@ export const UI_COPY = {
       history: 'Audio History',
       settings: 'Settings',
     },
-    apiReady: 'Gemini TTS Connected',
-    apiMissing: 'GEMINI_API_KEY Required',
     categories: {
       male: 'Male Voice',
       female: 'Female Voice',
