@@ -1,0 +1,6 @@
+{
+  "name": "NOCTIS VOICE STUDIO",
+  "description": "Personal AI Voice Generator powered by Google Gemini Text-to-Speech API for long-form storytelling, audiobooks, and NOCTIS STORIES narrations across 13 languages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
